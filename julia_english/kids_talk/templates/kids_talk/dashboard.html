@@ -1,0 +1,1184 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>學習儀表板 - Julia English KID's TALK</title>
+    <link rel="icon" id="favicon" href="{% static 'images/Julia-Favicon-Black.webp' %}" media="(prefers-color-scheme: light)">
+    <link rel="icon" id="favicon-dark" href="{% static 'images/Julia-Favicon-White.webp' %}" media="(prefers-color-scheme: dark)">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* ===== CSS CUSTOM PROPERTIES FOR THEMING ===== */
+        :root {
+            /* Light theme colors */
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f1f5f9;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border-primary: #e2e8f0;
+            --border-secondary: #cbd5e1;
+            --accent-primary: #3b82f6;
+            --accent-secondary: #10b981;
+            --accent-warning: #f59e0b;
+            --accent-danger: #ef4444;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(127, 127, 127, 0.5);
+            --shadow-light: rgba(0, 0, 0, 0.1);
+            --shadow-medium: rgba(0, 0, 0, 0.15);
+            --topic-completion-bg: rgba(0, 255, 98, 0.2);
+            --topic-completion-text: #00792e;
+            --gradient-primary: linear-gradient(135deg, #98abff 0%, #8f6faf 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-success: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-dashboard: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            --gradient-text: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* Dark theme colors */
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-primary: #334155;
+            --border-secondary: #475569;
+            --accent-primary: #60a5fa;
+            --accent-secondary: #34d399;
+            --accent-warning: #fbbf24;
+            --accent-danger: #f87171;
+            --glass-bg: rgba(30, 41, 59, 0.8);
+            --glass-border: rgba(148, 163, 184, 0.5);
+            --shadow-light: rgba(0, 0, 0, 0.3);
+            --shadow-medium: rgba(0, 0, 0, 0.5);
+            --topic-completion-bg: rgba(0, 255, 98, 0.5);
+            --topic-completion-text: #86ffb4;
+            --gradient-primary: linear-gradient(135deg, #4c1d95 0%, #7c2d12 100%);
+            --gradient-secondary: linear-gradient(135deg, #be185d 0%, #dc2626 100%);
+            --gradient-success: linear-gradient(135deg, #065f46 0%, #064e3b 100%);
+            --gradient-dashboard: linear-gradient(135deg, #1e3a8a 0%, #7c2d12 100%);
+            --gradient-text: linear-gradient(135deg, #8a3dff 0%, #ff6937 100%);
+        }
+
+        /* System preference detection */
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme]) {
+                --bg-primary: #0f172a;
+                --bg-secondary: #1e293b;
+                --bg-tertiary: #334155;
+                --text-primary: #f8fafc;
+                --text-secondary: #cbd5e1;
+                --text-muted: #94a3b8;
+                --border-primary: #334155;
+                --border-secondary: #475569;
+                --accent-primary: #60a5fa;
+                --accent-secondary: #34d399;
+                --accent-warning: #fbbf24;
+                --accent-danger: #f87171;
+                --glass-bg: rgba(30, 41, 59, 0.8);
+                --glass-border: rgba(148, 163, 184, 0.5);
+                --shadow-light: rgba(0, 0, 0, 0.3);
+                --shadow-medium: rgba(0, 0, 0, 0.5);
+                --gradient-primary: linear-gradient(135deg, #4c1d95 0%, #7c2d12 100%);
+                --gradient-secondary: linear-gradient(135deg, #be185d 0%, #dc2626 100%);
+                --gradient-success: linear-gradient(135deg, #065f46 0%, #064e3b 100%);
+                --gradient-dashboard: linear-gradient(135deg, #1e3a8a 0%, #7c2d12 100%);
+                --gradient-text: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            }
+        }
+
+        /* ===== GLOBAL STYLES ===== */
+        * {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* ===== THEME TOGGLE ===== */
+        .theme-toggle {
+            width: 60px;
+            height: 30px;
+            background: var(--gradient-primary);
+            border-radius: 50px;
+            cursor: pointer;
+            border: 2px solid var(--border-primary);
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 12px var(--shadow-light);
+        }
+
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 22px;
+            height: 22px;
+            background: var(--bg-secondary);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 8px var(--shadow-light);
+        }
+
+        [data-theme="dark"] .theme-toggle::before {
+            transform: translateX(28px);
+        }
+
+        .theme-toggle-icons {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 6px;
+            font-size: 12px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ===== FUN ANIMATIONS ===== */
+        @keyframes bounce-in {
+            0% { transform: scale(0.3) rotate(-5deg); opacity: 0; }
+            50% { transform: scale(1.1) rotate(2deg); }
+            70% { transform: scale(0.95) rotate(-1deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        @keyframes float-gently {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-5px) rotate(0.5deg); }
+            66% { transform: translateY(-2px) rotate(-0.5deg); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { 
+                box-shadow: 0 4px 20px var(--shadow-light);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 8px 40px var(--shadow-medium);
+                transform: scale(1.02);
+            }
+        }
+
+        @keyframes sparkle-trail {
+            0% { opacity: 0; transform: scale(0) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1) rotate(180deg); }
+            100% { opacity: 0; transform: scale(0) rotate(360deg); }
+        }
+
+        @keyframes rainbow-border {
+            0% { border-color: #ff6b6b; }
+            16% { border-color: #ffa726; }
+            32% { border-color: #ffeb3b; }
+            48% { border-color: #66bb6a; }
+            64% { border-color: #42a5f5; }
+            80% { border-color: #ab47bc; }
+            100% { border-color: #ff6b6b; }
+        }
+
+        /* ===== GLASSMORPHISM EFFECTS ===== */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px var(--shadow-light);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        }
+
+        .glass-card:hover {
+            box-shadow: 0 12px 48px var(--shadow-medium);
+            transform: translateY(-4px);
+            border-color: var(--accent-primary);
+        }
+
+        /* ===== HEADER STYLES ===== */
+        .floating-header {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            z-index: 50;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px var(--shadow-medium);
+            background: var(--gradient-primary);
+            backdrop-filter: blur(20px);
+            animation: bounce-in 0.6s ease-out;
+        }
+
+        .header-content {
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .age-group-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* ===== PROFILE CARD ===== */
+        .profile-card {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            background: var(--bg-primary);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            backdrop-filter: blur(10px);
+        }
+
+        .profile-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--shadow-medium);
+            border-color: var(--accent-primary);
+            border-radius: 50px;
+        }
+
+        .profile-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 12px;
+            flex-shrink: 0;
+            position: relative;
+            animation: float-gently 3s ease-in-out infinite;
+        }
+
+        .profile-avatar::after {
+            content: '✨';
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            font-size: 16px;
+            animation: sparkle-trail 2s linear infinite;
+        }
+
+        /* ===== STATS CARDS ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stats-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 15px 40px var(--shadow-medium);
+            animation: pulse-glow 1.5s ease-in-out;
+        }
+
+        .stats-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+            animation: float-gently 3s ease-in-out infinite;
+        }
+
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stats-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        /* Specific stat card colors */
+        .stats-card:nth-child(1) .stats-icon { color: #3b82f6; }
+        .stats-card:nth-child(2) .stats-icon { color: #10b981; }
+        .stats-card:nth-child(3) .stats-icon { color: #8b5cf6; }
+        .stats-card:nth-child(4) .stats-icon { color: #f59e0b; }
+
+        /* ===== TOPIC SECTION ===== */
+        .topics-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .topics-section {
+                padding: 1rem; /* Reduce padding for mobile */
+            }
+        }
+
+        .topics-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-dashboard);
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-left: 0.5rem;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== TOPIC CARDS ===== */
+        .topic-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .topics-section {
+                padding: 1rem;
+            }
+
+            .topic-card {
+                padding: 1rem; /* Reduce padding for mobile */
+            }
+        }
+
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-success);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 20px 50px var(--shadow-medium);
+            border: 3px solid var(--accent-primary);
+            animation: rainbow-border 2s linear infinite;
+            z-index: 99;
+        }
+
+        .topic-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .topic-card:hover .topic-title {
+            color: var(--accent-primary);
+        }
+
+        .topic-card:hover .topic-button {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px var(--shadow-medium);
+        }
+
+        .topic-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .topic-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+            position: relative;
+            z-index: 2;
+        }
+
+        .topic-completion {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            background: var(--topic-completion-bg);
+            color: var(--topic-completion-text);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .topic-button {
+            background: var(--gradient-secondary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (max-width: 768px) {
+            .topics-section {
+                padding: 1rem;
+            }
+
+            .topic-card {
+                padding: 1rem;
+            }
+
+            .stats-card {
+                padding: 1rem;
+            }
+
+            .conversations-section {
+                padding: 1rem;
+            }
+
+            .interactive-btn {
+                padding: 8px 16px; /* Reduce padding for mobile */
+                font-size: 0.8rem;
+            }
+        }
+
+        /* ===== CONVERSATION HISTORY ===== */
+        .conversations-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .topics-section {
+                padding: 1rem;
+            }
+
+            .topic-card {
+                padding: 1rem;
+            }
+
+            .stats-card {
+                padding: 1rem;
+            }
+
+            .conversations-section {
+                padding: 1rem; /* Reduce padding for mobile */
+            }
+        }
+
+        .conversation-card {
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .conversations-section {
+                padding: 1rem;
+            }
+
+            .conversation-card {
+                padding: 1rem;
+            }
+        }
+
+        .conversation-card:hover {
+            transform: translateX(8px);
+            box-shadow: 0 8px 30px var(--shadow-medium);
+        }
+
+        .conversation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .conversation-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        /* ===== INTERACTIVE ELEMENTS ===== */
+        .interactive-btn {
+            background: var(--gradient-secondary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        .interactive-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--shadow-medium);
+        }
+
+        .interactive-btn:active {
+            transform: scale(0.95);
+        }
+
+        .main-content {
+            margin-top: 120px;
+            padding: 2rem;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .main-content {
+                margin-top: 80px;
+                padding: 1rem;
+            }
+
+            .floating-header {
+                border-radius: 16px;
+            }
+
+            .header-content {
+                padding: 0.75rem 1rem;
+            }
+
+            #logout-btn{
+                font-size: 0.6rem;
+                padding: 7px 14px;
+            }
+            
+            .age-group-badge {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+            }
+            
+            .profile-section {
+                gap: 0.5rem;
+            }
+            
+            .profile-avatar {
+                width: 30px;
+                height: 30px;
+                margin-right: 8px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .stats-card {
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .topics-section {
+                padding: 1rem;
+            }
+
+            .topic-card {
+                padding: 1rem;
+            }
+
+            .stats-card {
+                padding: 1rem; /* Reduce padding for mobile */
+            }
+        }
+            
+            .topics-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .topic-card {
+                padding: 1.25rem;
+            }
+            
+            .theme-toggle {
+                width: 50px;
+                height: 25px;
+            }
+            
+            .theme-toggle::before {
+                width: 19px;
+                height: 19px;
+            }
+
+            .profile-card .profile-info {
+                display: none;
+            }
+            
+            .profile-card {
+                padding: 0px;
+                background: transparent;
+                border: none;
+                backdrop-filter: none;
+            }
+            
+            [data-theme="dark"] .theme-toggle::before {
+                transform: translateX(23px);
+            }
+        }
+
+        @media (max-width: 480px) {            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #logo{
+                margin-right: 1rem;
+                max-height: 40px;
+                height: min-content;
+                width: min-content;
+            }
+
+            .floating-header{
+                /* top: 10px;
+                left: 10px;
+                right: 10px; */
+                border-radius: 10px;
+            }
+
+            .header-content {
+                padding: 0.5rem 0.75rem;
+            }
+
+            /* #logout-btn{
+                font-size: 0.5rem;
+                padding: 5px 10px;
+            } */
+
+            /* .profile-avatar{
+                font-size: 0.7rem;
+                width: 20px;
+                height: 20px;
+                margin-right: 5px;
+            } */
+        }
+
+        /* @media (max-width: 425px){
+
+            #logo{
+                margin-right: 0.5rem;
+            }
+        } */
+
+        @media (max-width: 930px) {
+            .age-group-badge{
+                /* remove */
+                display: none;
+            }
+        }
+
+        /* ===== ACCESSIBILITY ===== */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ===== LOADING STATES ===== */
+        .loading-shimmer {
+            background: linear-gradient(90deg, var(--glass-bg), var(--bg-tertiary), var(--glass-bg));
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        /* ===== FLOATING ELEMENTS ===== */
+        .floating-emoji {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0;
+            pointer-events: none;
+            animation: float-away 4s ease-out forwards;
+            z-index: 100;
+        }
+
+        @keyframes float-away {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg) scale(0.3);
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen font-sans">
+    <!-- Enhanced Floating Header -->
+    <header class="floating-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img id="logo" src="{% static 'images/Julia-English-Logo-White.webp' %}" alt="Julia English Logo" class="h-10 w-auto">
+                <div class="age-group-badge">
+                    🌟 {{ user.age_group_chinese }}
+                </div>
+            </div>
+            
+            <div class="profile-section">
+                <!-- Theme Toggle -->
+                <div class="theme-toggle" onclick="toggleTheme()">
+                    <div class="theme-toggle-icons">
+                        <span>🌞</span>
+                        <span>🌙</span>
+                    </div>
+                </div>
+                
+                <!-- Enhanced Profile Card -->
+                <a href="{% url 'kids_talk:profile' %}" class="profile-card">
+                    <div class="profile-avatar">
+                        {{ user.first_name|first|upper }}
+                    </div>
+                    <div class="profile-info">
+                        <div class="font-medium text-sm" style="color: var(--text-primary);">
+                            {{ user.username|default:user.first_name }}
+                        </div>
+                        <div class="text-xs" style="color: var(--text-muted);">
+                            {{ user.email|truncatechars:20 }}
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Logout Button -->
+                <form method="post" action="{% url 'kids_talk:logout' %}">
+                    {% csrf_token %}
+                    <button id="logout-btn" type="submit" class="interactive-btn" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
+                        登出 👋
+                    </button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <!-- Enhanced Progress Cards -->
+        <div class="stats-grid">
+            <div class="stats-card glass-card">
+                <div class="stats-icon">💬</div>
+                <div class="stats-number">{{ progress.total_conversations }}</div>
+                <div class="stats-label">總對話次數</div>
+            </div>
+            <div class="stats-card glass-card">
+                <div class="stats-icon">📨</div>
+                <div class="stats-number">{{ progress.total_messages }}</div>
+                <div class="stats-label">發送訊息數</div>
+            </div>
+            <div class="stats-card glass-card">
+                <div class="stats-icon">🎯</div>
+                <div class="stats-number">{{ progress.topics_completed }}</div>
+                <div class="stats-label">已完成話題數</div>
+            </div>
+            <div class="stats-card glass-card">
+                <div class="stats-icon">📅</div>
+                <div class="stats-number">{{ progress.days_active }}</div>
+                <div class="stats-label">活躍天數</div>
+            </div>
+        </div>
+
+        <!-- Enhanced Available Topics -->
+        <div class="topics-section">
+            <div class="section-header">
+                <div class="text-4xl">🎓</div>
+                <div class="section-title">
+                    適合你的學習話題 ({{ user.age_group_chinese }})
+                </div>
+            </div>
+            <div class="topics-grid">
+                {% for topic in topics %}
+                <a href="{% url 'kids_talk:chat' topic.id %}" class="topic-card">
+                    {% if topic.completion_count > 0 %}
+                    <div class="topic-completion">
+                        已完成: {{ topic.completion_count }}
+                    </div>
+                    {% endif %}
+                    <h3 class="topic-title">{{ topic.title_chinese }} ✨</h3>
+                    <p class="topic-description">{{ topic.title_english }}</p>
+                    <button class="topic-button">
+                        開始對話 🚀
+                    </button>
+                </a>
+                {% empty %}
+                <div class="col-span-full text-center py-12" style="color: var(--text-muted);">
+                    <div class="text-6xl mb-4">🔍</div>
+                    <p class="text-lg">暫無適合的話題，請聯繫管理員添加內容。</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Enhanced Recent Conversations -->
+        <div class="conversations-section">
+            <div class="section-header">
+                <div class="text-4xl">📚</div>
+                <div class="section-title">最近的對話</div>
+            </div>
+            <div class="space-y-4">
+                {% for conversation in recent_conversations %}
+                <div class="conversation-card">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h3 class="font-bold text-lg mb-1">{{ conversation.topic.title_chinese }} 🌟</h3>
+                            <p class="text-sm">{{ conversation.started_at|date:"Y-m-d | H:i" }}</p>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            {% if conversation.is_completed %}
+                            <span class="bg-green-500 px-3 py-1 rounded-full text-xs font-bold">已完成 ✅</span>
+                            <a href="{% url 'kids_talk:congratulations' conversation.user.username conversation.id %}"
+                                class="interactive-btn text-xs">
+                                查看總結 📊
+                            </a>
+                            {% else %}
+                            <span class="bg-yellow-500 px-3 py-1 rounded-full text-xs font-bold">進行中 ⏳</span>
+                            <a href="{% url 'kids_talk:chat' conversation.topic.id conversation.id %}"
+                                class="interactive-btn text-xs" style="background: var(--gradient-success);">
+                                繼續對話 💬
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="text-center py-12" style="color: var(--text-muted);">
+                    <div class="text-6xl mb-4">🌱</div>
+                    <p class="text-lg">尚未開始任何對話，選擇一個話題開始學習吧！</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== THEME MANAGEMENT =====
+        function initializeTheme() {
+            const savedTheme = localStorage.getItem('kidstalk-theme');
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            const theme = savedTheme || systemTheme;
+            
+            document.documentElement.setAttribute('data-theme', theme);
+            updateImages(theme);  // Initialize images based on theme
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('kidstalk-theme', newTheme);
+            updateImages(newTheme);  // Update images on theme toggle
+            
+            // Add celebration effect
+            addFloatingEmoji(newTheme === 'dark' ? '🌙' : '☀️');
+            triggerSparkleEffect();
+        }
+
+        // ===== IMAGE UPDATER FOR THEME =====
+        function updateImages(theme) {
+            const logo = document.getElementById('logo');
+            // const favicon = document.getElementById('favicon');
+
+            if (theme === 'light') {
+                // Use Black images in light mode
+                logo.src = "{% static 'images/Julia-English-Logo-Black.webp' %}";
+                // favicon.href = "{% static 'images/Julia-Favicon-Black.webp' %}";
+            } else {
+                // Use White images in dark mode
+                logo.src = "{% static 'images/Julia-English-Logo-White.webp' %}";
+                // favicon.href = "{% static 'images/Julia-Favicon-White.webp' %}";
+            }
+        }
+
+        // ===== FUN EFFECTS =====
+        function addFloatingEmoji(emoji) {
+            const floatingEmoji = document.createElement('div');
+            floatingEmoji.className = 'floating-emoji';
+            floatingEmoji.textContent = emoji;
+            floatingEmoji.style.left = Math.random() * window.innerWidth + 'px';
+            floatingEmoji.style.top = window.innerHeight - 50 + 'px';
+            
+            document.body.appendChild(floatingEmoji);
+            
+            setTimeout(() => {
+                floatingEmoji.remove();
+            }, 4000);
+        }
+
+        function triggerSparkleEffect() {
+            const sparkleEmojis = ['✨', '⭐', '🌟', '💫'];
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const emoji = sparkleEmojis[Math.floor(Math.random() * sparkleEmojis.length)];
+                    addFloatingEmoji(emoji);
+                }, i * 200);
+            }
+        }
+
+        // ===== INTERACTIVE EFFECTS =====
+        function addInteractiveEffects() {
+            // Add hover effects to topic cards
+            document.querySelectorAll('.topic-card').forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    if (Math.random() < 0.3) {
+                        addFloatingEmoji('🎯');
+                    }
+                });
+            });
+
+            // Add click effects to stats cards
+            document.querySelectorAll('.stats-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    addFloatingEmoji('📊');
+                });
+            });
+
+            // Add effects to interactive buttons
+            document.querySelectorAll('.interactive-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    addFloatingEmoji('✨');
+                });
+            });
+        }
+
+        // ===== LOGOUT CONFIRMATION =====
+        function setupLogoutConfirmation() {
+            const logoutForm = document.querySelector('form[action="{% url "kids_talk:logout" %}"]');
+            const logoutButton = logoutForm?.querySelector('button[type="submit"]');
+            
+            if (logoutForm && logoutButton) {
+                logoutButton.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    
+                    const confirmed = confirm('確定要登出嗎？ 👋');
+                    if (confirmed) {
+                        addFloatingEmoji('👋');
+                        setTimeout(() => {
+                            logoutForm.submit();
+                        }, 500);
+                    }
+                });
+            }
+        }
+
+        // ===== PROFILE LINK HANDLING =====
+        function setupProfileInteraction() {
+            const profileCard = document.querySelector('.profile-card');
+            if (profileCard) {
+                profileCard.addEventListener('click', function(event) {
+                    addFloatingEmoji('👤');
+                });
+            }
+        }
+
+        // ===== PERIODIC ANIMATIONS =====
+        function startPeriodicAnimations() {
+            // Add random sparkles occasionally
+            setInterval(() => {
+                if (Math.random() < 0.2) { // 20% chance
+                    addFloatingEmoji(['✨', '🌟', '⭐'][Math.floor(Math.random() * 3)]);
+                }
+            }, 5000);
+        }
+
+        // ===== LOADING ANIMATIONS =====
+        function animateStatsOnLoad() {
+            const statsCards = document.querySelectorAll('.stats-card');
+            statsCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        }
+
+        function animateTopicsOnLoad() {
+            const topicCards = document.querySelectorAll('.topic-card');
+            topicCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 80 + 300);
+            });
+        }
+
+        // ===== EVENT LISTENERS AND INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTheme();
+            setupLogoutConfirmation();
+            setupProfileInteraction();
+            addInteractiveEffects();
+            
+            // Start loading animations
+            setTimeout(() => {
+                animateStatsOnLoad();
+                animateTopicsOnLoad();
+            }, 200);
+            
+            // Start periodic animations
+            startPeriodicAnimations();
+            
+            // Welcome effect
+            setTimeout(() => {
+                triggerSparkleEffect();
+            }, 1000);
+        });
+
+        // Listen for system theme changes
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+            if (!localStorage.getItem('kidstalk-theme')) {
+                const theme = e.matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', theme);
+                updateImages(theme);
+            }
+        });
+
+        // Add resize handler for responsive behavior
+        window.addEventListener('resize', () => {
+            // Recalculate any position-dependent elements if needed
+        });
+
+        // Page visibility handling for animations
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                // Page became visible, restart animations
+                setTimeout(() => addFloatingEmoji('👀'), 500);
+            }
+        });
+    </script>
+</body>
+
+</html>

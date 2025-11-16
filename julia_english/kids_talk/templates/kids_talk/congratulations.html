@@ -1,0 +1,849 @@
+{% load static %}
+{% load markdown_extras %}
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>恭喜完成！- Julia English KID's TALK</title>
+    <link rel="icon" id="favicon" href="{% static 'images/Julia-Favicon-Black.webp' %}" media="(prefers-color-scheme: light)">
+    <link rel="icon" id="favicon-dark" href="{% static 'images/Julia-Favicon-White.webp' %}" media="(prefers-color-scheme: dark)">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* ===== CSS CUSTOM PROPERTIES FOR THEMING ===== */
+        :root {
+            /* Light theme colors */
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f1f5f9;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border-primary: #b0b0b0;
+            --border-secondary: #cbd5e1;
+            --accent-primary: #3b82f6;
+            --accent-secondary: #10b981;
+            --accent-warning: #f59e0b;
+            --accent-danger: #ef4444;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --shadow-light: rgba(0, 0, 0, 0.1);
+            --shadow-medium: rgba(0, 0, 0, 0.15);
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-success: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-celebration: linear-gradient(135deg, #92400e 0%, #7c2d12 50%, #1e3a8a 100%);
+        }
+
+        /* Dark theme colors */
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-primary: #bdbdbd;
+            --border-secondary: #475569;
+            --accent-primary: #60a5fa;
+            --accent-secondary: #34d399;
+            --accent-warning: #fbbf24;
+            --accent-danger: #f87171;
+            --glass-bg: rgba(30, 41, 59, 0.85);
+            --glass-border: rgba(148, 163, 184, 0.5);
+            --shadow-light: rgba(0, 0, 0, 0.3);
+            --shadow-medium: rgba(0, 0, 0, 0.5);
+            --gradient-primary: linear-gradient(135deg, #4c1d95 0%, #7c2d12 100%);
+            --gradient-secondary: linear-gradient(135deg, #be185d 0%, #dc2626 100%);
+            --gradient-success: linear-gradient(135deg, #065f46 0%, #064e3b 100%);
+            --gradient-celebration: linear-gradient(135deg, #ffeaa7 0%, #fd79a8 50%, #74b9ff 100%);
+        }
+
+        /* System preference detection */
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme]) {
+                --bg-primary: #0f172a;
+                --bg-secondary: #1e293b;
+                --bg-tertiary: #334155;
+                --text-primary: #f8fafc;
+                --text-secondary: #cbd5e1;
+                --text-muted: #94a3b8;
+                --border-primary: #b0b0b0;
+                --border-secondary: #475569;
+                --accent-primary: #60a5fa;
+                --accent-secondary: #34d399;
+                --accent-warning: #fbbf24;
+                --accent-danger: #f87171;
+                --glass-bg: rgba(30, 41, 59, 0.85);
+                --glass-border: rgba(148, 163, 184, 0.5);
+                --shadow-light: rgba(0, 0, 0, 0.3);
+                --shadow-medium: rgba(0, 0, 0, 0.5);
+                --gradient-primary: linear-gradient(135deg, #4c1d95 0%, #7c2d12 100%);
+                --gradient-secondary: linear-gradient(135deg, #be185d 0%, #dc2626 100%);
+                --gradient-success: linear-gradient(135deg, #065f46 0%, #064e3b 100%);
+                --gradient-celebration: linear-gradient(135deg, #ffeaa7 0%, #fd79a8 50%, #74b9ff 100%);
+            }
+        }
+
+        /* ===== GLOBAL STYLES ===== */
+        * {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ===== THEME TOGGLE ===== */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            width: 60px;
+            height: 30px;
+            background: var(--gradient-primary);
+            border-radius: 50px;
+            cursor: pointer;
+            border: 2px solid var(--border-primary);
+            overflow: hidden;
+            box-shadow: 0 4px 12px var(--shadow-light);
+        }
+
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 22px;
+            height: 22px;
+            background: var(--bg-secondary);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 8px var(--shadow-light);
+        }
+
+        [data-theme="dark"] .theme-toggle::before {
+            transform: translateX(28px);
+        }
+
+        .theme-toggle-icons {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 6px;
+            font-size: 12px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ===== FUN ANIMATIONS ===== */
+        @keyframes confetti-explosion {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            15% {
+                transform: translate(var(--dx), var(--dy)) rotate(180deg) scale(1.2);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(var(--dx) * 2), calc(var(--dy) * 2 + 100vh)) rotate(720deg) scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        @keyframes celebration-bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            25% { transform: translateY(-20px) scale(1.1); }
+            50% { transform: translateY(-10px) scale(1.05); }
+            75% { transform: translateY(-15px) scale(1.08); }
+        }
+
+        @keyframes rainbow-text {
+            0% { color: #ff6b6b; }
+            16% { color: #ffa726; }
+            32% { color: #ffeb3b; }
+            48% { color: #66bb6a; }
+            64% { color: #42a5f5; }
+            80% { color: #ab47bc; }
+            100% { color: #ff6b6b; }
+        }
+
+        @keyframes rainbow-border {
+            0% { border-color: #ff6b6b; }
+            16% { border-color: #ffa726; }
+            32% { border-color: #ffeb3b; }
+            48% { border-color: #66bb6a; }
+            64% { border-color: #42a5f5; }
+            80% { border-color: #ab47bc; }
+            100% { border-color: #ff6b6b; }
+        }
+
+        @keyframes sparkle-dance {
+            0%, 100% { 
+                opacity: 0.3; 
+                transform: scale(1) rotate(0deg); 
+            }
+            25% { 
+                opacity: 1; 
+                transform: scale(1.3) rotate(90deg); 
+            }
+            50% { 
+                opacity: 0.7; 
+                transform: scale(1.1) rotate(180deg); 
+            }
+            75% { 
+                opacity: 1; 
+                transform: scale(1.4) rotate(270deg); 
+            }
+        }
+
+        @keyframes float-gently {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-8px) rotate(1deg); }
+            66% { transform: translateY(-4px) rotate(-1deg); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(79, 172, 254, 0.3);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(79, 172, 254, 0.6);
+                transform: scale(1.05);
+            }
+        }
+
+        /* ===== GLASSMORPHISM EFFECTS ===== */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px var(--shadow-light);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        }
+
+        .glass-card:hover {
+            box-shadow: 0 12px 48px var(--shadow-medium);
+            transform: translateY(-6px) scale(1.02);
+            border-color: var(--accent-primary);
+        }
+
+        /* ===== CELEBRATION STYLES ===== */
+        .celebration-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .celebration-emoji {
+            font-size: 6rem;
+            animation: celebration-bounce 2s infinite;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .celebration-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 800;
+            background: var(--gradient-celebration);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbow-text 3s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        .user-name {
+            color: var(--accent-primary);
+            text-shadow: 0 2px 10px var(--shadow-light);
+            position: relative;
+        }
+
+        .user-name::after {
+            content: '✨';
+            position: absolute;
+            top: -10px;
+            right: -20px;
+            font-size: 1.5rem;
+            animation: sparkle-dance 2s linear infinite;
+        }
+
+        /* ===== INTERACTIVE ELEMENTS ===== */
+        .interactive-btn {
+            background: var(--gradient-secondary);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px var(--shadow-light);
+        }
+
+        .interactive-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px var(--shadow-medium);
+            animation: pulse-glow 1.5s ease-in-out;
+        }
+
+        .interactive-btn:active {
+            transform: scale(0.95);
+        }
+
+        .interactive-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .interactive-btn:active::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* ===== STATS CARDS ===== */
+        .stats-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-8px) rotate(1deg);
+            box-shadow: 0 15px 40px var(--shadow-medium);
+        }
+
+        .stats-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+            animation: float-gently 3s ease-in-out infinite;
+        }
+
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-label {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        #encouragement-message-card:hover{
+            border: 3px solid var(--accent-primary);
+            animation: rainbow-border 3s linear infinite;
+        }
+
+        /* ===== TOPIC CARDS ===== */
+        .topic-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--accent-primary);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 15px 35px var(--shadow-medium);
+            border: 3px solid var(--accent-primary);
+            animation: rainbow-border 3s linear infinite;
+            z-index: 99;
+            transition: all 0.3s ease;
+        }
+
+        .topic-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .topic-card:hover .topic-title {
+            color: var(--accent-primary);
+        }
+
+        /* ===== DECORATIVE ELEMENTS ===== */
+        .floating-decoration {
+            position: absolute;
+            font-size: clamp(1.5rem, 3vw, 3rem);
+            opacity: 0.6;
+            animation: float-gently 4s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-decoration.star-1 {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+            color: #fbbf24;
+        }
+
+        .floating-decoration.star-2 {
+            top: 20%;
+            right: 15%;
+            animation-delay: 1s;
+            color: #f472b6;
+        }
+
+        .floating-decoration.star-3 {
+            bottom: 30%;
+            left: 20%;
+            animation-delay: 2s;
+            color: #60a5fa;
+        }
+
+        .floating-decoration.star-4 {
+            top: 60%;
+            right: 10%;
+            animation-delay: 3s;
+            color: #34d399;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .celebration-emoji {
+                font-size: 4rem;
+            }
+            
+            .theme-toggle {
+                top: 10px;
+                right: 10px;
+                width: 50px;
+                height: 25px;
+            }
+            
+            .theme-toggle::before {
+                width: 19px;
+                height: 19px;
+            }
+            
+            [data-theme="dark"] .theme-toggle::before {
+                transform: translateX(23px);
+            }
+            
+            .interactive-btn {
+                padding: 12px 24px;
+                font-size: 14px;
+            }
+            
+            .stats-card {
+                padding: 1.5rem;
+            }
+            
+            .stats-number {
+                font-size: 2rem;
+            }
+        }
+
+        /* ===== ACCESSIBILITY ===== */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ===== CONFETTI STYLES ===== */
+        .confetti-piece {
+            position: fixed;
+            top: -10px;
+            pointer-events: none;
+            z-index: 9999;
+            width: 10px;
+            height: 10px;
+            animation: confetti-explosion 4s ease-out forwards;
+        }
+
+        .confetti-piece.square {
+            border-radius: 0;
+        }
+
+        .confetti-piece.circle {
+            border-radius: 50%;
+        }
+
+        .confetti-piece.triangle {
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-bottom: 10px solid;
+        }
+
+        /* ===== FLOATING EMOJIS ===== */
+        .floating-emoji {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0;
+            pointer-events: none;
+            animation: float-away 4s ease-out forwards;
+            z-index: 100;
+        }
+
+        @keyframes float-away {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-150px) rotate(720deg) scale(0.3);
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen font-sans">
+    <!-- Theme Toggle -->
+    <div class="theme-toggle" onclick="toggleTheme()">
+        <div class="theme-toggle-icons">
+            <span>🌞</span>
+            <span>🌙</span>
+        </div>
+    </div>
+
+    <!-- Floating Decorations -->
+    <div class="floating-decoration star-1">⭐</div>
+    <div class="floating-decoration star-2">✨</div>
+    <div class="floating-decoration star-3">🌟</div>
+    <div class="floating-decoration star-4">💫</div>
+
+    <div class="container mx-auto px-6 py-8 max-w-6xl relative z-10">
+        <!-- Enhanced Congratulations Header -->
+        <div class="celebration-header">
+            <div class="celebration-emoji">🎉</div>
+            <h1 class="celebration-title">恭喜你</h1>
+            <h1 class="celebration-title user-name">{{ user.first_name }} {{ user.last_name }}</h1>
+            <p class="text-xl text-black-700 mt-4 font-medium">你成功完成了這次英語對話學習！🌟</p>
+        </div>
+
+        <!-- Enhanced Learning Summary -->
+        <div class="glass-card rounded-3xl p-8 mb-8 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500"></div>
+            <div class="flex items-center mb-6">
+                <span class="mr-3 text-4xl">📚</span>
+                <h2 class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">學習總結</h2>
+            </div>
+            <div class="glass-card rounded-2xl p-6 bg-gradient-to-br from-purple-50 to-pink-50"
+                style="border: 1px solid var(--border-primary); background: var(--bg-primary); border: 3px solid var(--accent-primary); animation: rainbow-border 3s linear infinite;">
+                <div class="text-gray-700 whitespace-pre-line text-lg leading-relaxed" style="color: var(--text-primary); background: var(--bg-primary);">
+                    {{ conversation.summary|convert_markdown }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced Achievement Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="stats-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                <div class="stats-icon">🎯</div>
+                <div class="stats-number text-black-900">{{ conversation.topic.title_chinese }}</div>
+                <div class="stats-label text-black-700">話題完成</div>
+
+            </div>
+            <div class="stats-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                <div class="stats-icon">💬</div>
+                <div class="stats-number text-black-900">{{ conversation.messages.count }}</div>
+                <div class="stats-label text-black-700">則訊息交流</div>
+
+            </div>
+            <div class="stats-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                <div class="stats-icon">⏰</div>
+                <div class="stats-number text-black-900">{{ conversation.duration|default:"--" }}</div>
+                <div class="stats-label text-black-700">學習時長</div>
+
+            </div>
+        </div>
+
+        <!-- Enhanced Encouragement Message -->
+        <div id="encouragement-message-card" class="glass-card rounded-3xl p-8 text-center mb-8 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-yellow-400 via-pink-400 to-purple-400"></div>
+            <div class="relative z-10">
+                <div class="text-6xl mb-4 animate-pulse">🌟</div>
+                <h3 class="text-4xl font-bold mb-4">太棒了！</h3>
+                <p class="text-lg font-bold leading-relaxed max-w-2xl mx-auto">
+                    你的英語表達能力正在不斷提升！🚀 繼續保持這種學習熱情，
+                    你會發現英語學習變得越來越有趣！✨
+                </p>
+            </div>
+        </div>
+
+        <!-- Enhanced Next Topics -->
+        <div class="glass-card rounded-3xl p-8 mb-8 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-green-400 via-blue-500 to-purple-600"></div>
+            <div class="flex items-center mb-6">
+                <span class="mr-3 text-4xl">🚀</span>
+                <h2 class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-blue-600">繼續你的學習之旅</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for topic in next_topics %}
+                <a href="{% url 'kids_talk:chat' topic.id %}" class="topic-card block group">
+                    <div class="relative z-10">
+                        <h3 class="topic-title font-bold text-lg mb-2 group-hover:text-blue-600 transition-colors" style="color: var(--text-primary);">
+                            {{ topic.title_chinese }} ✨
+                        </h3>
+                        <p class="text-sm mb-3" style="color: var(--text-secondary);">{{ topic.title_english }}</p>
+                        {% if topic.completion_count > 0 %}
+                        <div class="absolute bottom-0 right-0 text-xs font-bold px-2 py-1 rounded-full bg-green-100 text-green-600">
+                            已完成: {{ topic.completion_count }}
+                        </div>
+                        {% endif %}
+                        <div class="interactive-btn bg-gradient-to-r from-blue-500 to-purple-600 px-4 py-2 rounded-full text-white text-sm inline-block mt-4">
+                            開始對話 → 🎮
+                        </div>
+                    </div>
+                </a>
+                {% empty %}
+                <div class="col-span-full text-center py-8" style="color: var(--text-muted);">
+                    <div class="text-4xl mb-4">🔍</div>
+                    <p>暫無適合的話題，請聯繫管理員添加內容。</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Enhanced Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+            <a href="{% url 'kids_talk:dashboard' %}" class="interactive-btn text-center">
+                <span class="mr-2">🏠</span>
+                返回學習儀表板
+            </a>
+            <button onclick="shareAchievement()" class="interactive-btn" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <span class="mr-2">📱</span>
+                分享我的成就
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ===== THEME MANAGEMENT =====
+        function initializeTheme() {
+            const savedTheme = localStorage.getItem('kidstalk-theme');
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            const theme = savedTheme || systemTheme;
+            
+            document.documentElement.setAttribute('data-theme', theme);
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('kidstalk-theme', newTheme);
+            
+            // Add celebration effect
+            addFloatingEmoji(newTheme === 'dark' ? '🌙' : '☀️');
+            triggerCelebrationEffect();
+        }
+
+        // ===== CELEBRATION EFFECTS =====
+        function triggerCelebrationEffect() {
+            // Add floating emojis
+            const celebrationEmojis = ['🎉', '🎊', '✨', '🌟', '🎆', '🎈'];
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const emoji = celebrationEmojis[Math.floor(Math.random() * celebrationEmojis.length)];
+                    addFloatingEmoji(emoji);
+                }, i * 200);
+            }
+        }
+
+        function addFloatingEmoji(emoji) {
+            const floatingEmoji = document.createElement('div');
+            floatingEmoji.className = 'floating-emoji';
+            floatingEmoji.textContent = emoji;
+            floatingEmoji.style.left = Math.random() * window.innerWidth + 'px';
+            floatingEmoji.style.top = window.innerHeight - 50 + 'px';
+            
+            document.body.appendChild(floatingEmoji);
+            
+            setTimeout(() => {
+                floatingEmoji.remove();
+            }, 4000);
+        }
+
+        function createAdvancedConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ffa726', '#ab47bc', '#26a69a', '#ff7043'];
+            const shapes = ['square', 'circle', 'triangle'];
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = `confetti-piece ${shapes[Math.floor(Math.random() * shapes.length)]}`;
+                
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.backgroundColor = color;
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                
+                // Random burst direction
+                const angle = (Math.PI * 2 * Math.random());
+                const velocity = Math.random() * 400 + 200;
+                const dx = Math.cos(angle) * velocity;
+                const dy = Math.sin(angle) * velocity * 0.8;
+                
+                confetti.style.setProperty('--dx', dx + 'px');
+                confetti.style.setProperty('--dy', dy + 'px');
+                
+                // Random animation duration
+                const duration = Math.random() * 2 + 3;
+                confetti.style.animationDuration = duration + 's';
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    if (confetti.parentNode) {
+                        confetti.remove();
+                    }
+                }, (duration + 0.5) * 1000);
+            }
+        }
+
+        // ===== SHARE FUNCTIONALITY =====
+        function shareAchievement() {
+            triggerCelebrationEffect();
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Julia English KID\'s TALK - 學習成就',
+                    text: '我剛剛完成了"{{ conversation.topic.title_chinese }}"的英語對話學習！🎉',
+                    url: window.location.href
+                });
+            } else {
+                const text = '我剛剛在Julia English KID\'s TALK完成了"{{ conversation.topic.title_chinese }}"的英語對話學習！🎉';
+                navigator.clipboard.writeText(text).then(() => {
+                    // Show success message
+                    showSuccessMessage('成就信息已複製到剪貼板！✨');
+                });
+            }
+        }
+
+        function showSuccessMessage(message) {
+            const successDiv = document.createElement('div');
+            successDiv.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: var(--gradient-success);
+                color: white;
+                padding: 20px 30px;
+                border-radius: 20px;
+                font-weight: 600;
+                z-index: 10000;
+                box-shadow: 0 10px 30px var(--shadow-medium);
+                animation: celebration-bounce 0.5s ease-out;
+            `;
+            successDiv.textContent = message;
+            document.body.appendChild(successDiv);
+            
+            setTimeout(() => {
+                successDiv.remove();
+            }, 3000);
+        }
+
+        // ===== EVENT LISTENERS AND INITIALIZATION =====
+        window.addEventListener('load', () => {
+            initializeTheme();
+            
+            // Start celebration after page load
+            setTimeout(() => {
+                createAdvancedConfetti();
+                triggerCelebrationEffect();
+            }, 500);
+            
+            // Add periodic celebration effects
+            setInterval(() => {
+                if (Math.random() < 0.3) { // 30% chance
+                    addFloatingEmoji(['✨', '🌟', '⭐'][Math.floor(Math.random() * 3)]);
+                }
+            }, 3000);
+        });
+
+        // Listen for system theme changes
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+            if (!localStorage.getItem('kidstalk-theme')) {
+                const theme = e.matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', theme);
+            }
+        });
+
+        // Add interactive sound effects (visual feedback)
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('interactive-btn') || e.target.closest('.interactive-btn')) {
+                addFloatingEmoji('✨');
+            }
+        });
+
+        // Add hover effects for topic cards
+        document.querySelectorAll('.topic-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                if (Math.random() < 0.5) { // 50% chance
+                    addFloatingEmoji('🎯');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

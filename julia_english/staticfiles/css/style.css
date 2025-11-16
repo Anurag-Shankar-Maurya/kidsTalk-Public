@@ -1,0 +1,46 @@
+.logo {
+    width: 300px;
+}
+
+#landing_header_title {
+    font-size: 2rem;
+}
+
+.header_btn {
+    font-size: 1.5rem;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .logo {
+        width: 200px;
+    }
+
+    #landing_header_title {
+        font-size: 1.5rem;
+    }
+
+    #dashboard_header_age_group{
+        visibility: hidden;
+        /* Hide age group on smaller screens */;
+    }
+
+    .header_btn {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 520px) {
+    .logo {
+        width: 170px;
+    }
+
+    .header_btn {
+        font-size: 0.9rem;
+    }
+
+    #landing_header_title {
+        visibility: hidden;
+        /* Hide title on very small screens */
+    }
+}

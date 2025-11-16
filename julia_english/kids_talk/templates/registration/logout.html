@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>登出 - Julia English KID's TALK</title>
+    <link rel="icon" id="favicon" href="{% static 'images/Julia-Favicon-Black.webp' %}" media="(prefers-color-scheme: light)">
+    <link rel="icon" id="favicon-dark" href="{% static 'images/Julia-Favicon-White.webp' %}" media="(prefers-color-scheme: dark)">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-white min-h-screen flex items-center justify-center">
+    <div class="bg-white rounded-2xl p-8 w-full max-w-md text-center shadow-md">
+        <h1 class="text-3xl font-bold text-blue-800 mb-4">您已成功登出</h1>
+        <p class="text-gray-600 mb-8">感謝您使用 KID's TALK，期待您的再次登錄！</p>
+        <a href="{% url 'kids_talk:landing' %}"
+            class="inline-block bg-blue-500 text-white font-bold py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors">
+            返回首頁
+        </a>
+    </div>
+</body>
+
+</html>

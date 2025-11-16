@@ -1,0 +1,4 @@
+/venv
+.vercel/project.json
+julia_english/db.sqlite3
+julia_english/media/audio

@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>確認電子郵件變更 - Julia English KID's TALK</title>
+    <link rel="icon" id="favicon" href="{% static 'images/Julia-Favicon-Black.webp' %}" media="(prefers-color-scheme: light)">
+    <link rel="icon" id="favicon-dark" href="{% static 'images/Julia-Favicon-White.webp' %}" media="(prefers-color-scheme: dark)">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bfdbfe 50%, #93c5fd 100%);
+            color: #334155;
+            font-family: 'Arial', sans-serif;
+        }
+        .glassmorphic-card {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+        .success {
+            color: #22c55e; /* Tailwind's green-500 */
+        }
+        .error {
+            color: #ef4444; /* Tailwind's red-500 */
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md mx-auto">
+        <div class="glassmorphic-card rounded-lg shadow-lg p-6 sm:p-8 text-center">
+            <h1 class="text-2xl sm:text-3xl font-bold text-blue-800 mb-4">電子郵件變更確認</h1>
+            
+            {% if validlink %}
+                <p class="text-gray-700 mb-4">
+                    親愛的 {{ user.first_name }} {{ user.last_name }}，
+                </p>
+                <p class="text-gray-700 mb-6">
+                    請點擊下方的按鈕以確認您的新電子郵件地址 <strong>{{ user.email }}</strong>。
+                </p>
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="w-full bg-blue-500 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors">
+                        確認電子郵件變更
+                    </button>
+                </form>
+            {% else %}
+                <p class="text-lg error mb-4">
+                    驗證連結無效或已過期。
+                </p>
+                <p class="text-gray-700 mb-6">
+                    請返回您的個人檔案頁面重新發送確認連結。
+                </p>
+                <a href="{% url 'kids_talk:profile' %}" class="w-full bg-green-500 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition-colors inline-block">
+                    返回個人檔案
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

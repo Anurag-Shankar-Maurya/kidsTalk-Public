@@ -1,0 +1,1042 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>條款與條件 - Julia English KID's TALK</title>
+    <link rel="icon" id="favicon" href="{% static 'images/Julia-Favicon-Black.webp' %}" media="(prefers-color-scheme: light)">
+    <link rel="icon" id="favicon-dark" href="{% static 'images/Julia-Favicon-White.webp' %}" media="(prefers-color-scheme: dark)">
+    <style>
+        /* Base styles for Inter font and general text colors, derived from the email template */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            padding: 0;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Email header background */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Main container style from email template */
+        .main-container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e7eb;
+            width: 100%; /* Ensure it takes full width on smaller screens */
+        }
+
+        /* Header section style from email template */
+        .brand-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+            padding-bottom: 20px; /* Adjust padding to fit the terms page header content */
+        }
+
+        .brand-header h1 {
+            color: white; /* Changed from #667eea to white for contrast */
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-header .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .last-updated {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        /* Content area styling */
+        .content-area {
+            padding: 50px 40px;
+            background: white;
+        }
+
+        /* Heading styles derived from email template */
+        .content-area h2 {
+            font-size: 20px; /* Slightly smaller for h2 */
+            font-weight: 600;
+            color: #111827;
+            margin-top: 32px;
+            margin-bottom: 16px;
+            letter-spacing: -0.2px;
+            border-bottom: 1px solid #e5e7eb; /* Subtle line */
+            padding-bottom: 8px;
+        }
+
+        .content-area h3 {
+            font-size: 18px; /* Slightly smaller for h3 */
+            font-weight: 600;
+            color: #4b5563; /* Use paragraph color for sub-headings */
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+
+        /* Paragraph and list item styles */
+        .content-area p,
+        .content-area ul,
+        .content-area ol {
+            font-size: 15px; /* Slightly smaller for readability in T&C */
+            line-height: 1.7;
+            color: #4b5563;
+            margin-bottom: 16px;
+        }
+
+        .content-area ul,
+        .content-area ol {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .content-area li {
+            margin-bottom: 8px;
+        }
+
+        /* Custom boxes styled to match theme */
+        .age-notice,
+        .highlight-box,
+        .warning-box,
+        .contact-section {
+            border-radius: 8px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .age-notice {
+            background: #e0f2fe; /* Light blue */
+            border: 1px solid #90caf9; /* Medium blue border */
+        }
+
+        .age-notice h3 {
+            color: #1e88e5; /* Darker blue heading */
+            margin-bottom: 12px;
+        }
+
+        .age-notice p {
+            color: #3f51b5; /* Deeper blue text */
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%); /* Green gradient from button */
+            color: white;
+            font-weight: 500;
+        }
+
+        .highlight-box strong {
+            color: white; /* Ensure strong text is white */
+        }
+
+        .warning-box {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-left: 5px solid #fcd34d; /* Left border accent */
+        }
+
+        .warning-box strong,
+        .warning-box p {
+            color: #92400e; /* Dark orange text */
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Theme header gradient */
+            color: white;
+            text-align: center;
+        }
+
+        .contact-section h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .contact-section p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 8px;
+        }
+
+        /* Divider line */
+        .section-divider {
+            height: 1px;
+            background: #e5e7eb;
+            margin: 32px 0;
+            border: none;
+        }
+
+        strong {
+            color: #111827; /* Dark text for strong */
+            font-weight: 600;
+        }
+
+        /* Footer style from email template */
+        .footer {
+            background: #1f2937;
+            padding: 32px;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 12px;
+            line-height: 1.6;
+            border-radius: 0 0 12px 12px; /* Match main container bottom corners */
+        }
+
+        .footer p {
+            margin: 0 0 8px;
+        }
+
+        /* Language toggle button styling */
+        .language-toggle {
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: -10px; /* Pull it slightly up */
+            position: sticky;
+            top: 10px;
+            z-index: 1000;
+        }
+
+        .language-toggle button {
+            background: #ffffff;
+            color: #667eea;
+            padding: 8px 16px;
+            border: 1px solid #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .language-toggle button:hover {
+            background: #667eea;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Hide language content by default for JS toggle */
+        .language-content {
+            display: none;
+        }
+
+        .language-content.active {
+            display: block;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .main-container {
+                margin: 10px;
+                border-radius: 8px;
+            }
+
+            .content-area {
+                padding: 30px 20px;
+            }
+
+            .brand-header {
+                padding: 30px 20px;
+            }
+
+            .brand-header h1 {
+                font-size: 24px;
+            }
+
+            .content-area h2 {
+                font-size: 18px;
+            }
+
+            .content-area h3 {
+                font-size: 16px;
+            }
+
+            .content-area p,
+            .content-area ul,
+            .content-area ol {
+                font-size: 14px;
+            }
+
+            .language-toggle {
+                margin-top: 10px;
+                margin-bottom: -10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="language-toggle">
+        <button id="langToggle">切換語言 / Switch Language</button>
+    </div>
+
+    <div class="main-container">
+        <div class="brand-header">
+            <h1 style="color: white; font-size: 28px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px;">
+                🌟 Julia English KID's TALK</h1>
+            <div class="subtitle">讓孩子愛上英語學習</div>
+            <div class="last-updated">更新日期：2025年8月7日</div>
+        </div>
+
+        <div class="content-area">
+            <!-- Chinese Content -->
+            <div class="language-content active" data-lang="zh-TW">
+                <h1 style="font-size: 24px; font-weight: 600; color: #111827; margin-bottom: 24px; letter-spacing: -0.3px;">
+                    條款與條件</h1>
+                <p style="font-size: 16px; line-height: 1.7; color: #4b5563; margin-bottom: 32px;">
+                    兒童英語學習應用程式</p>
+
+                <div class="age-notice">
+                    <h3 style="color: #1e88e5; font-size: 18px; font-weight: 600; margin-bottom: 12px;">🎯 家長及監護人重要注意事項</h3>
+                    <p style="font-size: 15px; line-height: 1.7; color: #3f51b5;">
+                        此應用程式專為3-12歲兒童設計。所有未滿18歲的用戶均需家長監護和同意。在允許您的孩子使用我們的服務前，請仔細閱讀這些條款。</p>
+                </div>
+
+                <h2>1. 接受條款</h2>
+                <p>
+                    透過下載、安裝或使用本英語學習應用程式（簡稱「應用程式」），即表示您同意受這些《條款與條件》（簡稱「條款」）的約束。如果您未滿18歲，您的家長或法定監護人必須代表您同意這些條款。</p>
+                <p>
+                    如果您不同意這些條款，請勿使用本應用程式。這些條款構成您（如果您是未成年人，還包括您的家長/監護人）與本公司之間具有法律約束力的協議。</p>
+
+                <div class="section-divider"></div>
+
+                <h2>2. 服務說明</h2>
+                <p>
+                    我們的應用程式提供一個專為3-12歲中國兒童設計的互動式英語學習平台。服務內容包括：</p>
+                <ul>
+                    <li><strong>AI 驅動的聊天介面：</strong> 針對兒童學習需求客製化的 OpenAI 聊天機器人技術</li>
+                    <li><strong>互動學習模組：</strong> 適合年齡的英語課程與活動</li>
+                    <li><strong>進度追蹤：</strong> 監控學習成就和里程碑</li>
+                    <li><strong>安全通訊環境：</strong> 為兒童安全設計的審核聊天系統</li>
+                    <li><strong>教育內容：</strong> 基於課程的英語學習材料</li>
+                </ul>
+
+                <div class="section-divider"></div>
+
+                <h2>3. 兒童隱私與安全（符合 COPPA）</h2>
+
+                <div class="highlight-box">
+                    <strong style="color: white;">我們致力於保護兒童隱私，並遵守適用的兒童保護法律，包括《兒童線上隱私保護法》（COPPA）及相關的中國數據保護法規。</strong>
+                </div>
+
+                <h3>3.1 家長同意</h3>
+                <ul>
+                    <li>我們在收集13歲以下兒童的個人資訊前，需要可驗證的家長同意。</li>
+                    <li>家長有權審閱、修改或刪除其子女的個人資訊。</li>
+                    <li>家長可隨時聯繫我們，以停止進一步收集其子女的資訊。</li>
+                </ul>
+
+                <h3>3.2 兒童資訊收集</h3>
+                <p>我們可能從兒童用戶那裡收集以下資訊：</p>
+                <ul>
+                    <li>用於個人化的名字或暱稱</li>
+                    <li>用於提供適齡內容的年齡範圍</li>
+                    <li>學習進度與表現數據</li>
+                    <li>用於服務改進的聊天互動記錄（匿名化）</li>
+                    <li>用於技術功能的設備資訊</li>
+                </ul>
+
+                <h3>3.3 資訊使用與分享</h3>
+                <ul>
+                    <li>兒童資訊僅用於教育目的。</li>
+                    <li>我們不會為行銷目的出售、出租或分享兒童的個人資訊給第三方。</li>
+                    <li>資訊可能會與教育顧問分享，以改進課程（匿名化）。</li>
+                    <li>在法律要求或為保護兒童安全時，我們可能會披露資訊。</li>
+                </ul>
+
+                <div class="section-divider"></div>
+
+                <h2>4. 用戶帳戶與註冊</h2>
+
+                <h3>4.1 帳戶建立</h3>
+                <ul>
+                    <li>家長/監護人必須為兒童用戶建立及管理帳戶。</li>
+                    <li>必須提供負責成年人的準確聯繫資訊。</li>
+                    <li>一位成年人可在一個帳戶內管理多個兒童資料。</li>
+                    <li>帳戶憑證必須妥善保管，不得分享。</li>
+                </ul>
+
+                <h3>4.2 帳戶安全</h3>
+                <ul>
+                    <li>家長負責維護帳戶安全。</li>
+                    <li>發現任何未經授權的帳戶存取時，請立即通知我們。</li>
+                    <li>定期更新密碼並審閱帳戶活動。</li>
+                    <li>監控您孩子在應用程式內的使用情況和互動。</li>
+                </ul>
+
+                <div class="section-divider"></div>
+
+                <h2>5. 可接受使用政策</h2>
+
+                <h3>5.1 允許用途</h3>
+                <p>本應用程式可用於：</p>
+                <ul>
+                    <li>英語語言學習與練習</li>
+                    <li>教育活動與遊戲</li>
+                    <li>進度追蹤與評估</li>
+                    <li>安全、受監督的溝通練習</li>
+                </ul>
+
+                <h3>5.2 禁止用途</h3>
+                <p>用戶不得：</p>
+                <ul>
+                    <li>分享個人資訊（全名、地址、電話、學校詳情）</li>
+                    <li>使用不當、冒犯性或有害的語言</li>
+                    <li>試圖繞過安全過濾器或審核系統</li>
+                    <li>將服務用於非教育目的</li>
+                    <li>干擾其他用戶的學習體驗</li>
+                    <li>試圖存取應用程式的受限區域</li>
+                    <li>上傳或分享不當內容</li>
+                </ul>
+
+                <div class="warning-box">
+                    <strong style="color: #92400e;">安全提醒：</strong>
+                    在使用應用程式時，切勿分享您的真實姓名、地址、電話號碼或學校名稱等個人資訊。如果有人向您索取這些資訊，請立即告訴家長或監護人。
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h2>6. 內容與智慧財產權</h2>
+
+                <h3>6.1 我們的內容</h3>
+                <p>
+                    透過應用程式提供的所有教育材料、軟體、圖形、文本及其他內容均歸我們或我們的許可人所有，並受版權、商標及其他智慧財產權法律保護。</p>
+
+                <h3>6.2 用戶生成內容</h3>
+                <ul>
+                    <li>兒童在學習活動中可能會創建繪畫、錄音或書面內容。</li>
+                    <li>家長保留其子女創作作品的所有權。</li>
+                    <li>透過使用服務，您授予我們使用匿名化學習數據以改進教育內容的權限。</li>
+                    <li>我們可能會展示優秀的學生作品（經家長許可）用於教育目的。</li>
+                </ul>
+
+                <h3>6.3 第三方內容</h3>
+                <p>
+                    本應用程式整合了 OpenAI 的技術，並可能包含其他第三方教育內容。這些內容受其各自的服務條款和許可協議約束。</p>
+
+                <div class="section-divider"></div>
+
+                <h2>7. AI 聊天系統與內容審核</h2>
+
+                <h3>7.1 AI 技術</h3>
+                <p>
+                    我們的應用程式利用客製化的人工智慧技術，提供互動式英語學習體驗。AI
+                    系統專門配置用於：</p>
+                <ul>
+                    <li>適齡語言和內容</li>
+                    <li>教育焦點和學習目標</li>
+                    <li>兒童安全和適當回應</li>
+                    <li>對中國學習者的文化敏感性</li>
+                </ul>
+
+                <h3>7.2 內容過濾與審核</h3>
+                <ul>
+                    <li>所有聊天互動都會經過不當內容過濾。</li>
+                    <li>人工審核員會審查被標記的對話。</li>
+                    <li>先進的安全系統可防止分享個人資訊。</li>
+                    <li>定期監控以確保教育價值和安全性。</li>
+                </ul>
+
+                <h3>7.3 AI 限制</h3>
+                <p>請理解人工智慧技術存在局限性：</p>
+                <ul>
+                    <li>回應可能不總是完美或完全準確。</li>
+                    <li>AI 旨在用於教育目的，而非個人建議。</li>
+                    <li>家長應監督互動並提供指導。</li>
+                    <li>向我們的支援團隊報告任何令人擔憂的回應。</li>
+                </ul>
+
+                <div class="section-divider"></div>
+
+                <h2>8. 訂閱與支付條款</h2>
+
+                <h3>8.1 服務方案</h3>
+                <ul>
+                    <li>免費版（功能與使用時間有限）</li>
+                    <li>高級訂閱（完全存取所有功能）</li>
+                    <li>多子女家庭方案</li>
+                    <li>教育機構授權可用</li>
+                </ul>
+
+                <h3>8.2 支付處理</h3>
+                <ul>
+                    <li>支付透過安全的第三方支付處理器進行。</li>
+                    <li>訂閱費用預先收取。</li>
+                    <li>除非訂閱者取消，否則自動續訂。</li>
+                    <li>購買後30天內可退款（詳見退款政策）。</li>
+                </ul>
+
+                <h3>8.3 取消與退款</h3>
+                <ul>
+                    <li>可隨時透過帳戶設定取消訂閱。</li>
+                    <li>服務將持續到當前計費週期結束。</li>
+                    <li>在特定情況下提供按比例退款。</li>
+                    <li>部分月份的使用不予退款。</li>
+                </ul>
+
+                <div class="section-divider"></div>
+
+                <h2>9. 數據安全與國際傳輸</h2>
+
+                <h3>9.1 數據安全措施</h3>
+                <ul>
+                    <li>數據傳輸和存儲採用行業標準加密。</li>
+                    <li>定期安全審計和滲透測試。</li>
+                    <li>存取控制和身份驗證系統。</li>
+                    <li>具有物理安全措施的安全數據中心。</li>
+                    <li>員工接受兒童隱私和數據保護培訓。</li>
+                </ul>
+
+                <h3>9.2 國際數據傳輸</h3>
+                <p>
+                    由於我們的服務利用國際 AI 技術提供商，部分數據處理可能在中國境外進行。我們確保：</p>
+                <ul>
+                    <li>遵守中國數據保護法律。</li>
+                    <li>國際傳輸的適當保障措施。</li>
+                    <li>盡可能數據最小化和匿名化。</li>
+                    <li>數據處理地點的透明度。</li>
+                </ul>
+
+                <div class="section-divider"></div>
+
+                <h2>10. 服務可用性與技術要求</h2>
+
+                <h3>10.1 系統要求</h3>
+                <ul>
+                    <li>兼容 iOS 12.0+ 和 Android 8.0+。</li>
+                    <li>需要穩定的互聯網連接。</li>
+                    <li>麥克風權限用於語音練習功能。</li>
+                    <li>相機權限用於視覺學習活動（可選）。</li>
+                </ul>
+
+                <h3>10.2 服務可用性</h3>
+                <ul>
+                    <li>我們力求達到99.5%的運行時間，但不能保證服務不間斷。</li>
+                    <li>計劃性維護將提前通知。</li>
+                    <li>緊急維護可能不經通知發生。</li>
+                    <li>服務在某些地理區域可能受限。</li>
+                </ul>
+
+                <div class="section-divider"></div>
+
+                <h2>11. 責任限制</h2>
+
+                <h3>11.1 教育目的</h3>
+                <p>
+                    本應用程式旨在作為輔助教育工具，不應取代正規的英語語言教學或專業的教育評估。</p>
+
+                <h3>11.2 免責聲明</h3>
+                <p>服務按「現狀」提供，不附帶任何形式的保證。我們不保證：</p>
+                <ul>
+                    <li>特定的學習成果或學業進步。</li>
+                    <li>與所有設備或作業系統的兼容性。</li>
+                    <li>不間斷或無錯誤的操作。</li>
+                    <li>所有 AI 生成內容的準確性。</li>
+                </ul>
+
+                <h3>11.3 損害賠償限制</h3>
+                <p>
+                    我們的責任僅限於在任何索賠發生前12個月內為服務支付的金額。我們不對間接、後果性或附帶性損害負責。</p>
+
+                <div class="section-divider"></div>
+
+                <h2>12. 賠償</h2>
+                <p>您同意賠償並使我們免受因以下原因引起的任何索賠、損害或費用：</p>
+                <ul>
+                    <li>您違反這些條款。</li>
+                    <li>您的孩子使用服務。</li>
+                    <li>透過您的帳戶提交的任何內容。</li>
+                    <li>侵犯任何第三方權利。</li>
+                </ul>
+
+                <div class="section-divider"></div>
+
+                <h2>13. 終止</h2>
+
+                <h3>13.1 用戶終止</h3>
+                <ul>
+                    <li>您可以隨時終止您的帳戶。</li>
+                    <li>請聯繫客戶支援以刪除帳戶。</li>
+                    <li>部分數據可能會為遵守法律而被保留。</li>
+                </ul>
+
+                <h3>13.2 我們終止</h3>
+                <p>我們可能因以下原因終止帳戶：</p>
+                <ul>
+                    <li>違反這些條款。</li>
+                    <li>不當使用或安全問題。</li>
+                    <li>未支付訂閱費用。</li>
+                    <li>法律或監管要求。</li>
+                </ul>
+
+                <div class="section-divider"></div>
+
+                <h2>14. 爭議解決</h2>
+
+                <h3>14.1 管轄法律</h3>
+                <p>
+                    這些條款受 [您的司法管轄區] 法律以及適用於兒童線上服務的相關中國法規管轄。</p>
+
+                <h3>14.2 爭議解決流程</h3>
+                <ol>
+                    <li>首先聯繫我們的客戶支援團隊。</li>
+                    <li>如果未解決，提出正式書面投訴。</li>
+                    <li>透過約定的調解人進行調解。</li>
+                    <li>如果調解失敗，進行仲裁。</li>
+                    <li>最後手段為法律訴訟。</li>
+                </ol>
+
+                <div class="section-divider"></div>
+
+                <h2>15. 條款更新</h2>
+                <p>我們可能會定期更新這些條款。變更將：</p>
+                <ul>
+                    <li>發佈在我們的網站和應用程式內。</li>
+                    <li>透過電子郵件通知註冊用戶。</li>
+                    <li>對於重大變更，通知後30天生效。</li>
+                    <li>對於法律或安全要求，立即生效。</li>
+                </ul>
+                <p>在變更後繼續使用服務即表示接受新條款。</p>
+
+                <div class="section-divider"></div>
+
+                <h2>16. 無障礙與特殊需求</h2>
+                <p>我們致力於讓我們的應用程式對有不同學習需求的兒童無障礙：</p>
+                <ul>
+                    <li>為視障用戶提供視覺無障礙功能。</li>
+                    <li>為閱讀困難者提供音訊支援。</li>
+                    <li>為運動技能挑戰者提供可調式介面。</li>
+                    <li>針對不同學習風格的內容調整。</li>
+                </ul>
+                <p>請聯繫我們討論您孩子的具體無障礙住宿需求。</p>
+
+                <div class="section-divider"></div>
+
+                <div class="contact-section">
+                    <h3>📞 聯繫資訊</h3>
+                    <p><strong>客戶支援：</strong> support@englishlearningapp.com</p>
+                    <p><strong>隱私問題：</strong> privacy@englishlearningapp.com</p>
+                    <p><strong>安全報告：</strong> safety@englishlearningapp.com</p>
+                    <p><strong>電話：</strong> +86-XXX-XXXX-XXXX</p>
+                    <p><strong>服務時間：</strong> 週一至週五，上午9:00 - 下午6:00（北京時間）</p>
+                    <p><strong>緊急聯繫：</strong> 對於緊急安全問題，24/7 可用</p>
+                </div>
+
+                <div class="highlight-box">
+                    <p style="color: white; font-weight: 500;">
+                        <strong>感謝您選擇我們的英語學習應用程式！</strong>我們致力於為您的孩子提供一個安全、有效且愉快的學習環境。如果您對這些條款或我們的服務有任何疑問，請隨時聯繫我們。</p>
+                </div>
+            </div>
+
+            <!-- English Content -->
+            <div class="language-content" data-lang="en">
+                <h1 style="font-size: 24px; font-weight: 600; color: #111827; margin-bottom: 24px; letter-spacing: -0.3px;">
+                    Terms and Conditions</h1>
+                <p style="font-size: 16px; line-height: 1.7; color: #4b5563; margin-bottom: 32px;">
+                    English Learning App for Children</p>
+
+                <div class="age-notice">
+                    <h3 style="color: #1e88e5; font-size: 18px; font-weight: 600; margin-bottom: 12px;">🎯 Important Notice for Parents and Guardians</h3>
+                    <p style="font-size: 15px; line-height: 1.7; color: #3f51b5;">
+                        This application is designed for children aged 3-12 years. Parental supervision and consent are required for all users under 18 years of age. Please read these terms carefully before allowing your child to use our service.</p>
+                </div>
+
+                <h2>1. Acceptance of Terms</h2>
+                <p>
+                    By downloading, installing, or using the English Learning App ("the App"), you agree to be bound by these Terms and Conditions ("Terms"). If you are under 18 years of age, your parent or legal guardian must agree to these Terms on your behalf.</p>
+                <p>
+                    If you do not agree to these Terms, please do not use the App. These Terms constitute a legally binding agreement between you (and your parent/guardian if you are a minor) and our company.</p>
+
+                <div class="section-divider"></div>
+
+                <h2>2. Description of Service</h2>
+                <p>
+                    Our App provides an interactive English language learning platform specifically designed for Chinese children aged 3-12 years. The service includes:</p>
+                <ul>
+                    <li><strong>AI-Powered Chat Interface:</strong> Customized OpenAI chatbot technology adapted for children's learning needs</li>
+                    <li><strong>Interactive Learning Modules:</strong> Age-appropriate English lessons and activities</li>
+                    <li><strong>Progress Tracking:</strong> Monitoring of learning achievements and milestones</li>
+                    <li><strong>Safe Communication Environment:</strong> Moderated chat system designed for child safety</li>
+                    <li><strong>Educational Content:</strong> Curriculum-based English learning materials</li>
+                </ul>
+
+                <div class="section-divider"></div>
+
+                <h2>3. Child Privacy and Safety (COPPA Compliance)</h2>
+
+                <div class="highlight-box">
+                    <strong style="color: white;">We are committed to protecting children's privacy and complying with applicable child protection laws, including the Children's Online Privacy Protection Act (COPPA) and relevant Chinese data protection regulations.</strong>
+                </div>
+
+                <h3>3.1 Parental Consent</h3>
+                <ul>
+                    <li>We require verifiable parental consent before collecting personal information from children under 13.</li>
+                    <li>Parents have the right to review, modify, or delete their child's personal information.</li>
+                    <li>Parents can contact us at any time to disable further collection of their child's information.</li>
+                </ul>
+
+                <h3>3.2 Information Collection from Children</h3>
+                <p>We may collect the following information from child users:</p>
+                <ul>
+                    <li>First name or nickname for personalization</li>
+                    <li>Age range for appropriate content delivery</li>
+                    <li>Learning progress and performance data</li>
+                    <li>Chat interactions for service improvement (anonymized)</li>
+                    <li>Device information for technical functionality</li>
+                </ul>
+
+                <h3>3.3 Information Use and Sharing</h3>
+                <ul>
+                    <li>Children's information is used solely for educational purposes.</li>
+                    <li>We do not sell, rent, or share children's personal information with third parties for marketing purposes.</li>
+                    <li>Information may be shared with educational consultants for curriculum improvement (anonymized).</li>
+                    <li>We may disclose information if required by law or to protect child safety.</li>
+                </ul>
+
+                <div class="section-divider"></div>
+
+                <h2>4. User Accounts and Registration</h2>
+
+                <h3>4.1 Account Creation</h3>
+                <ul>
+                    <li>Parent/guardian must create and manage the account for child users.</li>
+                    <li>Accurate contact information must be provided for the responsible adult.</li>
+                    <li>One adult may manage multiple child profiles within a single account.</li>
+                    <li>Account credentials must be kept secure and not shared.</li>
+                </ul>
+
+                <h3>4.2 Account Security</h3>
+                <ul>
+                    <li>Parents are responsible for maintaining account security.</li>
+                    <li>Notify us immediately of any unauthorized account access.</li>
+                    <li>Regularly update passwords and review account activity.</li>
+                    <li>Monitor your child's usage and interactions within the App.</li>
+                </ul>
+
+                <div class="section-divider"></div>
+
+                <h2>5. Acceptable Use Policy</h2>
+
+                <h3>5.1 Permitted Uses</h3>
+                <p>The App may be used for:</p>
+                <ul>
+                    <li>English language learning and practice</li>
+                    <li>Educational activities and games</li>
+                    <li>Progress tracking and assessment</li>
+                    <li>Safe, supervised communication practice</li>
+                </ul>
+
+                <h3>5.2 Prohibited Uses</h3>
+                <p>Users must not:</p>
+                <ul>
+                    <li>Share personal information (full name, address, phone, school details)</li>
+                    <li>Use inappropriate, offensive, or harmful language</li>
+                    <li>Attempt to bypass safety filters or moderation systems</li>
+                    <li>Use the service for non-educational purposes</li>
+                    <li>Interfere with other users' learning experience</li>
+                    <li>Attempt to access restricted areas of the application</li>
+                    <li>Upload or share inappropriate content</li>
+                </ul>
+
+                <div class="warning-box">
+                    <strong style="color: #92400e;">Safety Reminder:</strong>
+                    Never share personal information like your real name, address, phone number, or school name while using the App. If someone asks for this information, tell a parent or guardian immediately.
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h2>6. Content and Intellectual Property</h2>
+
+                <h3>6.1 Our Content</h3>
+                <p>
+                    All educational materials, software, graphics, text, and other content provided through the App are owned by us or our licensors and are protected by copyright, trademark, and other intellectual property laws.</p>
+
+                <h3>6.2 User-Generated Content</h3>
+                <ul>
+                    <li>Children may create drawings, voice recordings, or written content during learning activities.</li>
+                    <li>Parents retain ownership of their child's creative work.</li>
+                    <li>By using the service, you grant us permission to use anonymized learning data to improve our educational content.</li>
+                    <li>We may showcase exceptional student work (with parental permission) for educational purposes.</li>
+                </ul>
+
+                <h3>6.3 Third-Party Content</h3>
+                <p>
+                    The App integrates with OpenAI's technology and may include other third-party educational content. These are governed by their respective terms of service and licensing agreements.</p>
+
+                <div class="section-divider"></div>
+
+                <h2>7. AI Chat System and Content Moderation</h2>
+
+                <h3>7.1 AI Technology</h3>
+                <p>
+                    Our App utilizes customized artificial intelligence technology to provide interactive English learning experiences. The AI system is specifically configured for:</p>
+                <ul>
+                    <li>Age-appropriate language and content</li>
+                    <li>Educational focus and learning objectives</li>
+                    <li>Child safety and appropriate responses</li>
+                    <li>Cultural sensitivity for Chinese learners</li>
+                </ul>
+
+                <h3>7.2 Content Filtering and Moderation</h3>
+                <ul>
+                    <li>All chat interactions are filtered for inappropriate content.</li>
+                    <li>Human moderators review flagged conversations.</li>
+                    <li>Advanced safety systems prevent sharing of personal information.</li>
+                    <li>Regular monitoring ensures educational value and safety.</li>
+                </ul>
+
+                <h3>7.3 AI Limitations</h3>
+                <p>Please understand that AI technology has limitations:</p>
+                <ul>
+                    <li>Responses may not always be perfect or completely accurate.</li>
+                    <li>The AI is designed for educational purposes, not personal advice.</li>
+                    <li>Parents should supervise interactions and provide guidance.</li>
+                    <li>Report any concerning responses to our support team.</li>
+                </ul>
+
+                <div class="section-divider"></div>
+
+                <h2>8. Subscription and Payment Terms</h2>
+
+                <h3>8.1 Service Plans</h3>
+                <ul>
+                    <li>Free tier with limited features and usage time</li>
+                    <li>Premium subscription with full access to all features</li>
+                    <li>Family plans for multiple children</li>
+                    <li>Educational institution licenses available</li>
+                </ul>
+
+                <h3>8.2 Payment Processing</h3>
+                <ul>
+                    <li>Payments are processed through secure third-party payment processors.</li>
+                    <li>Subscription fees are billed in advance.</li>
+                    <li>Automatic renewal unless cancelled by the subscriber.</li>
+                    <li>Refunds available within 30 days of purchase (see refund policy).</li>
+                </ul>
+
+                <h3>8.3 Cancellation and Refunds</h3>
+                <ul>
+                    <li>Cancel subscription at any time through account settings.</li>
+                    <li>Service continues until the end of the current billing period.</li>
+                    <li>Pro-rated refunds available in specific circumstances.</li>
+                    <li>No refunds for partial month usage.</li>
+                </ul>
+
+                <div class="section-divider"></div>
+
+                <h2>9. Data Security and International Transfers</h2>
+
+                <h3>9.1 Data Security Measures</h3>
+                <ul>
+                    <li>Industry-standard encryption for data transmission and storage.</li>
+                    <li>Regular security audits and penetration testing.</li>
+                    <li>Access controls and authentication systems.</li>
+                    <li>Secure data centers with physical security measures.</li>
+                    <li>Employee training on child privacy and data protection.</li>
+                </ul>
+
+                <h3>9.2 International Data Transfers</h3>
+                <p>
+                    As our service utilizes international AI technology providers, some data processing may occur outside of China. We ensure:</p>
+                <ul>
+                    <li>Compliance with Chinese data protection laws.</li>
+                    <li>Appropriate safeguards for international transfers.</li>
+                    <li>Data minimization and anonymization where possible.</li>
+                    <li>Transparency about data processing locations.</li>
+                </ul>
+
+                <div class="section-divider"></div>
+
+                <h2>10. Service Availability and Technical Requirements</h2>
+
+                <h3>10.1 System Requirements</h3>
+                <ul>
+                    <li>Compatible with iOS 12.0+ and Android 8.0+.</li>
+                    <li>Stable internet connection required.</li>
+                    <li>Microphone access for speech practice features.</li>
+                    <li>Camera access for visual learning activities (optional).</li>
+                </ul>
+
+                <h3>10.2 Service Availability</h3>
+                <ul>
+                    <li>We strive for 99.5% uptime but cannot guarantee uninterrupted service.</li>
+                    <li>Scheduled maintenance will be announced in advance.</li>
+                    <li>Emergency maintenance may occur without notice.</li>
+                    <li>Service may be limited in certain geographic regions.</li>
+                </ul>
+
+                <div class="section-divider"></div>
+
+                <h2>11. Limitation of Liability</h2>
+
+                <h3>11.1 Educational Purpose</h3>
+                <p>
+                    This App is designed as a supplementary educational tool and should not replace formal English language instruction or professional educational assessment.</p>
+
+                <h3>11.2 Disclaimer of Warranties</h3>
+                <p>The service is provided "as is" without warranties of any kind. We do not guarantee:</p>
+                <ul>
+                    <li>Specific learning outcomes or academic improvement.</li>
+                    <li>Compatibility with all devices or operating systems.</li>
+                    <li>Uninterrupted or error-free operation.</li>
+                    <li>Accuracy of all AI-generated content.</li>
+                </ul>
+
+                <h3>11.3 Limitation of Damages</h3>
+                <p>
+                    Our liability is limited to the amount paid for the service in the 12 months preceding any claim. We are not liable for indirect, consequential, or incidental damages.</p>
+
+                <div class="section-divider"></div>
+
+                <h2>12. Indemnification</h2>
+                <p>You agree to indemnify and hold us harmless from any claims, damages, or expenses arising from:</p>
+                <ul>
+                    <li>Your violation of these Terms.</li>
+                    <li>Your child's use of the service.</li>
+                    <li>Any content submitted through your account.</li>
+                    <li>Violation of any third-party rights.</li>
+                </ul>
+
+                <div class="section-divider"></div>
+
+                <h2>13. Termination</h2>
+
+                <h3>13.1 Termination by User</h3>
+                <ul>
+                    <li>You may terminate your account at any time.</li>
+                    <li>Contact customer support for account deletion.</li>
+                    <li>Some data may be retained for legal compliance.</li>
+                </ul>
+
+                <h3>13.2 Termination by Us</h3>
+                <p>We may terminate accounts for:</p>
+                <ul>
+                    <li>Violation of these Terms.</li>
+                    <li>Inappropriate use or safety concerns.</li>
+                    <li>Non-payment of subscription fees.</li>
+                    <li>Legal or regulatory requirements.</li>
+                </ul>
+
+                <div class="section-divider"></div>
+
+                <h2>14. Dispute Resolution</h2>
+
+                <h3>14.1 Governing Law</h3>
+                <p>
+                    These Terms are governed by the laws of [Your Jurisdiction] and applicable Chinese regulations regarding children's online services.</p>
+
+                <h3>14.2 Dispute Resolution Process</h3>
+                <ol>
+                    <li>Contact our customer support team first.</li>
+                    <li>Formal written complaint if unresolved.</li>
+                    <li>Mediation through agreed mediator.</li>
+                    <li>Arbitration if mediation fails.</li>
+                    <li>Court proceedings as last resort.</li>
+                </ol>
+
+                <div class="section-divider"></div>
+
+                <h2>15. Updates to Terms</h2>
+                <p>We may update these Terms periodically. Changes will be:</p>
+                <ul>
+                    <li>Posted on our website and within the App.</li>
+                    <li>Communicated via email to registered users.</li>
+                    <li>Effective 30 days after notification for material changes.</li>
+                    <li>Immediately effective for legal or safety requirements.</li>
+                </ul>
+                <p>Continued use of the service after changes constitutes acceptance of new Terms.</p>
+
+                <div class="section-divider"></div>
+
+                <h2>16. Accessibility and Special Needs</h2>
+                <p>We are committed to making our App accessible to children with diverse learning needs:</p>
+                <ul>
+                    <li>Visual accessibility features for sight-impaired users.</li>
+                    <li>Audio support for reading difficulties.</li>
+                    <li>Adjustable interface for motor skill challenges.</li>
+                    <li>Content adaptation for different learning styles.</li>
+                </ul>
+                <p>Contact us to discuss specific accessibility accommodations for your child.</p>
+
+                <div class="section-divider"></div>
+
+                <div class="contact-section">
+                    <h3>📞 Contact Information</h3>
+                    <p><strong>Customer Support:</strong> support@englishlearningapp.com</p>
+                    <p><strong>Privacy Concerns:</strong> privacy@englishlearningapp.com</p>
+                    <p><strong>Safety Reports:</strong> safety@englishlearningapp.com</p>
+                    <p><strong>Phone:</strong> +86-XXX-XXXX-XXXX</p>
+                    <p><strong>Business Hours:</strong> Monday-Friday, 9:00 AM - 6:00 PM (Beijing Time)</p>
+                    <p><strong>Emergency Contact:</strong> Available 24/7 for urgent safety concerns</p>
+                </div>
+
+                <div class="highlight-box">
+                    <p style="color: white; font-weight: 500;">
+                        <strong>Thank you for choosing our English Learning App!</strong> We are committed to providing a safe, effective, and enjoyable learning environment for your child. If you have any questions about these Terms or our service, please don't hesitate to contact us.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© {{ year }} Julia English KID's TALK. 版權所有.</p>
+            <p>此頁面內容將不時更新。</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const langToggleBtn = document.getElementById('langToggle');
+            const langContents = document.querySelectorAll('.language-content');
+
+            // Determine initial language preference from browser or default to Chinese
+            let currentLang = localStorage.getItem('appLang') || (navigator.language.startsWith('en') ? 'en' : 'zh-TW');
+
+            function updateDisplay() {
+                langContents.forEach(content => {
+                    if (content.dataset.lang === currentLang) {
+                        content.classList.add('active');
+                    } else {
+                        content.classList.remove('active');
+                    }
+                });
+                // Update button text
+                if (currentLang === 'zh-TW') {
+                    langToggleBtn.textContent = 'Switch to English';
+                    document.documentElement.lang = 'zh-TW';
+                } else {
+                    langToggleBtn.textContent = '切換至中文';
+                    document.documentElement.lang = 'en';
+                }
+            }
+
+            // Set initial display
+            updateDisplay();
+
+            langToggleBtn.addEventListener('click', function() {
+                currentLang = currentLang === 'zh-TW' ? 'en' : 'zh-TW';
+                localStorage.setItem('appLang', currentLang); // Store preference
+                updateDisplay();
+            });
+        });
+    </script>
+</body>
+
+</html>
