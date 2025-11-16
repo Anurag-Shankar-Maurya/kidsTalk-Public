@@ -4,6 +4,8 @@
 
 An interactive and engaging web application designed to help children learn English through fun activities, games, and conversations with Julia, their friendly learning companion.
 
+![Dashboard](julia_english/static/githubAssets/dashboard.png)
+
 ## 📖 About
 
 Julia English Kids Talk is a comprehensive learning platform that makes English language acquisition enjoyable and effective for young learners. The application combines interactive storytelling, vocabulary games, and pronunciation practice in a child-friendly environment.
@@ -17,6 +19,8 @@ Julia English Kids Talk is a comprehensive learning platform that makes English 
 - 📊 **Progress Tracking**: Comprehensive monitoring for parents and teachers
 - 🤖 **AI-Powered Conversations**: Smart interactions with Julia character
 - 📱 **Responsive Design**: Works seamlessly across devices
+
+![intro for chat](julia_english/static/githubAssets/intro.png)
 
 ## 🚀 Quick Start
 
@@ -86,6 +90,9 @@ Ensure you have the following installed:
    ```
 
    Visit [http://127.0.0.1:8000](http://127.0.0.1:8000) to access the application.
+
+
+![congratulations after chat learnings](julia_english/static/githubAssets/congtratulation.png)
 
 ### Production Deployment
 
